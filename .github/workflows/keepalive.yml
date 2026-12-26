@@ -1,0 +1,17 @@
+name: Keep Render Free instance warm
+
+on:
+  schedule:
+    # Every 10 minutes, keeps the free web service awake so Telegram webhooks
+    # are delivered without the ~50s cold-start delay.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping health endpoint
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://baziscleaner.onrender.com/health

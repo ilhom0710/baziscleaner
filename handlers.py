@@ -58,9 +58,6 @@ def _seen_recently(key: str) -> bool:
 
 
 def get_config(message: Message) -> Config:
-    cfg = message.bot.data.get("config")  # type: ignore[attr-defined]
-    if isinstance(cfg, Config):
-        return cfg
     from config import load_config
 
     return load_config()
